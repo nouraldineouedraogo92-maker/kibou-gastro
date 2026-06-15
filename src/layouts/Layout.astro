@@ -1,0 +1,76 @@
+---
+import { site } from '../config/site.config';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title = `${site.brand.name} — Restaurant gastronomique burkinabè · Ouagadougou`,
+  description = `${site.brand.name}, restaurant gastronomique à Zogona, Ouagadougou. ${site.brand.tagline} Réservez votre table sur WhatsApp.`,
+  ogImage = '/img/lieu-jardin-nuit.webp',
+} = Astro.props;
+
+const days = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const hoursSchema = Object.entries(site.contact.hours)
+  .filter(([, v]) => v !== null)
+  .map(([d, slots]) =>
+    (slots as string[][]).map(([open, close]) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: `https://schema.org/${days[Number(d)]}`,
+      opens: open,
+      closes: close,
+    }))
+  ).flat();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: site.brand.name,
+  description: site.brand.tagline,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.contact.address,
+    addressLocality: 'Ouagadougou',
+    addressCountry: 'BF',
+  },
+  telephone: `+${site.contact.whatsapp}`,
+  openingHoursSpecification: hoursSchema,
+  ...(site.geo ? { geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng } } : {}),
+  servesCuisine: 'Cuisine burkinabè',
+  priceRange: '₣₣',
+  url: Astro.url.href,
+  image: ogImage,
+};
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#2a1a10" />
+    <meta property="og:type" content="restaurant" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="fr_FR" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+    <script>
+      // Scroll reveal
+      const observer = new IntersectionObserver(
+        (entries) => entries.forEach(e => e.isIntersecting && e.target.classList.add('in')),
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+  </body>
+</html>

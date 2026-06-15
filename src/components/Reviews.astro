@@ -1,0 +1,40 @@
+---
+import { site } from '../config/site.config';
+if (!site.showReviews) return;
+---
+
+<section id="avis" class="section" style="background:var(--bg)">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <span class="eyebrow">Avis clients</span>
+      <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem); margin-top:12px;">Ce qu'ils en disent</h2>
+    </div>
+    <div class="reviews-grid">
+      {site.reviews.map((r) => (
+        <div class="review-card reveal">
+          <div class="stars">
+            {Array.from({ length: r.stars }).map(() => (
+              <svg viewBox="0 0 24 24" class="star"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            ))}
+          </div>
+          <p class="review-text">« {r.text} »</p>
+          <div class="review-author">
+            <span class="author-name">{r.author}</span>
+            <span class="author-area">{r.area}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .reviews-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:24px; margin-top:56px; }
+  .review-card { background:var(--card); border:1px solid var(--border); border-radius:4px; padding:28px; display:flex; flex-direction:column; gap:16px; }
+  .stars { display:flex; gap:3px; }
+  .star { width:16px; height:16px; fill:var(--accent); stroke:none; }
+  .review-text { color:var(--muted); font-size:0.95rem; line-height:1.7; font-style:italic; flex:1; }
+  .review-author { display:flex; flex-direction:column; gap:2px; padding-top:16px; border-top:1px solid var(--border); }
+  .author-name { font-weight:600; font-size:0.9rem; color:var(--fg); }
+  .author-area { font-size:0.8rem; color:var(--muted); }
+</style>

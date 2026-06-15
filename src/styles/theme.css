@@ -1,0 +1,57 @@
+/* ── Gastronomique theme ── */
+:root {
+  --bg:          hsl(38,30%,96%);
+  --bg-soft:     hsl(38,30%,92%);
+  --fg:          hsl(22,35%,12%);
+  --card:        hsl(38,35%,98%);
+  --muted:       hsl(22,15%,35%);
+  --border:      hsl(30,25%,82%);
+  --primary:     hsl(16,55%,32%);
+  --secondary:   hsl(22,30%,18%);
+  --accent:      hsl(36,55%,48%);
+  --accent-soft: hsl(36,45%,60%);
+  --ink:         hsl(22,40%,8%);
+  --cream:       hsl(38,40%,96%);
+  --wa:          #25D366;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  color: var(--accent);
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 80px 0; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.anim-up { animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) both; }
+
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .anim-up { animation: none; }
+}

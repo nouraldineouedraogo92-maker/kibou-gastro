@@ -1,0 +1,121 @@
+---
+import { site } from '../config/site.config';
+---
+
+<section class="section" style="background:var(--bg-soft)">
+  <div class="container">
+    <div class="res-wrap">
+      <div class="res-left reveal">
+        <span class="eyebrow">Réservation</span>
+        <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem); margin-top:12px; margin-bottom:16px;">Réservez votre table</h2>
+        <p style="color:var(--muted); line-height:1.8; font-size:0.95rem; margin-bottom:28px;">
+          Remplissez le formulaire — votre message part directement sur notre WhatsApp.
+          Confirmation en moins de 5 minutes pendant les heures d'ouverture.
+        </p>
+        <div class="contact-info">
+          <a href={`tel:+${site.contact.whatsapp}`} class="cinfo-row">
+            <svg viewBox="0 0 24 24" class="ic"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.06 6.06l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            {site.contact.phoneDisplay}
+          </a>
+          <div class="cinfo-row">
+            <svg viewBox="0 0 24 24" class="ic"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            {site.contact.address}
+          </div>
+        </div>
+      </div>
+
+      <form id="resForm" class="res-form reveal" novalidate>
+        <div class="field">
+          <label for="res-name">Votre prénom *</label>
+          <input id="res-name" name="name" type="text" placeholder="Aminata" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="res-date">Date *</label>
+            <input id="res-date" name="date" type="date" required />
+          </div>
+          <div class="field">
+            <label for="res-time">Heure *</label>
+            <select id="res-time" name="time">
+              <option value="12:00">12:00</option>
+              <option value="12:30">12:30</option>
+              <option value="13:00">13:00</option>
+              <option value="13:30">13:30</option>
+              <option value="19:00" selected>19:00</option>
+              <option value="19:30">19:30</option>
+              <option value="20:00">20:00</option>
+              <option value="20:30">20:30</option>
+              <option value="21:00">21:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="res-guests">Nombre de personnes *</label>
+          <select id="res-guests" name="guests">
+            {[1,2,3,4,5,6,7,8].map(n => <option value={n}>{n} personne{n > 1 ? 's' : ''}</option>)}
+            <option value="9+">9+ personnes (grand groupe)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="res-note">Note (optionnelle)</label>
+          <textarea id="res-note" name="note" rows={3} placeholder="Allergie, occasion spéciale, demande particulière…"></textarea>
+        </div>
+        <button type="submit" class="btn-submit">
+          <svg viewBox="0 0 24 24" class="ic"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Envoyer sur WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .res-wrap { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+  .contact-info { display:flex; flex-direction:column; gap:16px; }
+  .cinfo-row { display:flex; align-items:flex-start; gap:12px; font-size:0.9rem; color:var(--muted); }
+  .cinfo-row:first-child { color:var(--primary); font-weight:500; }
+  .ic { width:1.1em; height:1.1em; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; margin-top:2px; }
+  .res-form { display:flex; flex-direction:column; gap:20px; background:var(--card); border:1px solid var(--border); border-radius:4px; padding:32px; }
+  .field { display:flex; flex-direction:column; gap:7px; }
+  .field-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  label { font-size:0.78rem; font-weight:500; letter-spacing:0.04em; color:var(--muted); text-transform:uppercase; }
+  input, select, textarea {
+    border:1px solid var(--border); border-radius:2px;
+    padding:12px 14px; font-size:0.9rem; font-family:inherit;
+    background:var(--bg); color:var(--fg); transition:border-color 0.2s;
+    width:100%;
+  }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--accent); }
+  textarea { resize:vertical; }
+  .btn-submit {
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    background:var(--wa); color:#fff;
+    padding:16px; border-radius:2px; border:none; cursor:pointer;
+    font-size:0.85rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;
+    font-family:inherit; transition:all 0.3s;
+  }
+  .btn-submit:hover { filter:brightness(1.1); transform:translateY(-2px); }
+
+  @media (max-width:768px) {
+    .res-wrap { grid-template-columns:1fr; gap:36px; }
+    .field-row { grid-template-columns:1fr; }
+  }
+</style>
+
+<script define:vars={{ whatsapp: site.contact.whatsapp, brandName: site.brand.name }}>
+  document.getElementById('resForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.target as HTMLFormElement;
+    const name = (f.querySelector('[name=name]') as HTMLInputElement).value.trim();
+    const date = (f.querySelector('[name=date]') as HTMLInputElement).value;
+    const time = (f.querySelector('[name=time]') as HTMLSelectElement).value;
+    const guests = (f.querySelector('[name=guests]') as HTMLSelectElement).value;
+    const note = (f.querySelector('[name=note]') as HTMLTextAreaElement).value.trim();
+    if (!name || !date) return;
+    const dateStr = new Date(date).toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' });
+    let msg = `Bonjour ${brandName} 👋\nJe souhaite réserver une table :\n• Prénom : ${name}\n• Date : ${dateStr}\n• Heure : ${time}\n• Nombre de personnes : ${guests}`;
+    if (note) msg += `\n• Note : ${note}`;
+    msg += '\n\nMerci !';
+    window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+  });
+</script>

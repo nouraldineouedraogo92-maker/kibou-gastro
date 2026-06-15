@@ -1,0 +1,59 @@
+---
+import { site } from '../config/site.config';
+---
+
+<section id="histoire" class="section" style="background:var(--bg-soft)">
+  <div class="container">
+    <div class="two-col">
+      <div class="img-col reveal">
+        <img src="/img/ambiance-salle-trad.webp" alt="Salle du restaurant Le Kibou" class="story-img" loading="lazy" width="600" height="750" />
+        <img src="/img/ambiance-cafe.webp" alt="Ambiance café au Kibou" class="story-img-sm" loading="lazy" width="280" height="280" />
+      </div>
+      <div class="text-col reveal">
+        <span class="eyebrow">Notre histoire</span>
+        <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem); margin-top:16px; margin-bottom:24px; line-height:1.15;">
+          Une table pour <em style="font-style:italic; color:var(--accent)">honorer le terroir</em>
+        </h2>
+        <p style="color:var(--muted); line-height:1.85; font-size:1rem;">{site.story}</p>
+        <div class="story-stats">
+          <div class="stat">
+            <span class="stat-num">12+</span>
+            <span class="stat-label">Années d'expérience</span>
+          </div>
+          <div class="stat-div"></div>
+          <div class="stat">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Produits locaux</span>
+          </div>
+          <div class="stat-div"></div>
+          <div class="stat">
+            <span class="stat-num">500+</span>
+            <span class="stat-label">Clients satisfaits / mois</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+  .img-col { position:relative; }
+  .story-img { width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:2px; box-shadow:0 20px 60px -20px hsla(22,40%,8%,0.3); }
+  .story-img-sm {
+    position:absolute; bottom:-28px; right:-28px;
+    width:180px; aspect-ratio:1; object-fit:cover;
+    border-radius:2px; border:6px solid var(--bg-soft);
+    box-shadow:0 8px 24px -8px hsla(22,40%,8%,0.25);
+  }
+  .story-stats { display:flex; align-items:center; gap:24px; margin-top:36px; flex-wrap:wrap; }
+  .stat { display:flex; flex-direction:column; }
+  .stat-num { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:600; color:var(--primary); line-height:1; }
+  .stat-label { font-size:0.75rem; color:var(--muted); margin-top:4px; }
+  .stat-div { width:1px; height:40px; background:var(--border); }
+
+  @media (max-width:768px) {
+    .two-col { grid-template-columns:1fr; gap:40px; }
+    .story-img-sm { display:none; }
+  }
+</style>

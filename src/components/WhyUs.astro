@@ -1,0 +1,36 @@
+---
+import { site } from '../config/site.config';
+
+const args = [
+  { icon: '🌿', title: 'Produits du marché', desc: 'Approvisionnement quotidien au marché central. Rien de congelé.' },
+  { icon: '👨‍🍳', title: 'Cuisine du terroir', desc: 'Recettes burkinabè authentiques, transmises et sublimées.' },
+  { icon: '🏡', title: 'Cadre élégant', desc: 'Terrasse ombragée, salon privé, ambiance apaisante à Zogona.' },
+  { icon: '⚡', title: 'Réservation instantanée', desc: 'Un message WhatsApp suffit. Confirmation en moins de 5 min.' },
+];
+---
+
+<section class="section" style="background:var(--secondary)">
+  <div class="container">
+    <div class="why-head reveal" style="text-align:center; color:var(--cream);">
+      <span class="eyebrow" style="color:var(--accent)">Pourquoi nous choisir</span>
+      <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem); margin-top:12px; color:var(--cream);">
+        L'expérience Kibou
+      </h2>
+    </div>
+    <div class="why-grid">
+      {args.map((a) => (
+        <div class="why-card reveal">
+          <span class="why-icon">{a.icon}</span>
+          <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:500; color:var(--cream); margin-bottom:10px;">{a.title}</h3>
+          <p style="color:hsla(38,40%,96%,0.6); font-size:0.9rem; line-height:1.7;">{a.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .why-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:24px; margin-top:56px; }
+  .why-card { background:hsla(38,40%,96%,0.05); border:1px solid hsla(38,40%,96%,0.08); border-radius:4px; padding:32px 28px; }
+  .why-icon { display:block; font-size:2rem; margin-bottom:20px; }
+</style>

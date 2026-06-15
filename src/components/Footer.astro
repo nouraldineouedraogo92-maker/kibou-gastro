@@ -1,0 +1,89 @@
+---
+import { site } from '../config/site.config';
+
+const dayNames = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+
+interface HoursEntry {
+  slots: string[][] | null;
+  day: string;
+}
+
+const hoursDisplay: HoursEntry[] = Object.entries(site.contact.hours).map(([d, slots]) => ({
+  day: dayNames[Number(d)],
+  slots: slots as string[][] | null,
+}));
+---
+
+<footer id="contact" style="background:var(--ink); color:var(--cream);">
+  <div class="container footer-grid">
+    <!-- Brand -->
+    <div class="footer-brand">
+      <div class="f-logo">
+        <span class="f-mark">K</span>
+        <span class="f-name">{site.brand.name}</span>
+      </div>
+      <p class="f-tagline">{site.brand.tagline}</p>
+      <a href={`https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent('Bonjour, je souhaite réserver au ' + site.brand.name + '.')}`}
+         target="_blank" rel="noopener" class="btn-wa">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        {site.contact.phoneDisplay}
+      </a>
+    </div>
+
+    <!-- Hours -->
+    <div class="footer-col">
+      <h4 class="f-head">Horaires</h4>
+      <ul class="hours-list">
+        {hoursDisplay.map(({ day, slots }) => (
+          <li class="hours-row">
+            <span class="hours-day">{day}</span>
+            <span class="hours-val">
+              {slots ? slots.map(([o, c]) => `${o}–${c}`).join(' / ') : 'Fermé'}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Address + map -->
+    <div class="footer-col">
+      <h4 class="f-head">Nous trouver</h4>
+      <p style="color:hsla(38,40%,96%,0.6); font-size:0.9rem; line-height:1.7; margin-bottom:20px;">
+        {site.contact.address}
+      </p>
+      <img src={site.contact.mapImage} alt="Localisation du restaurant Le Kibou" class="map-img" loading="lazy" width="400" height="200" />
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© {new Date().getFullYear()} {site.brand.name} · Ouagadougou, Burkina Faso</p>
+    <p style="opacity:0.4; font-size:0.75rem; margin-top:4px;">Site réalisé par Nour Digital</p>
+  </div>
+</footer>
+
+<style>
+  footer { padding-top:80px; }
+  .footer-grid { display:grid; grid-template-columns:1.4fr 1fr 1.4fr; gap:56px; padding-bottom:64px; }
+  .f-logo { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .f-mark { width:40px; height:40px; border-radius:50%; border:1.5px solid var(--accent); color:var(--accent); font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:600; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .f-name { font-family:'Cormorant Garamond',serif; font-size:1.7rem; font-weight:600; }
+  .f-tagline { color:hsla(38,40%,96%,0.5); font-size:0.875rem; line-height:1.6; margin-bottom:24px; max-width:260px; }
+  .btn-wa { display:inline-flex; align-items:center; gap:10px; background:var(--wa); color:#fff; padding:13px 20px; border-radius:2px; font-size:0.82rem; font-weight:600; transition:all 0.3s; }
+  .btn-wa:hover { filter:brightness(1.1); }
+  .f-head { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:500; color:var(--accent); margin-bottom:20px; }
+  .hours-list { list-style:none; display:flex; flex-direction:column; gap:8px; }
+  .hours-row { display:flex; justify-content:space-between; gap:12px; font-size:0.82rem; }
+  .hours-day { color:hsla(38,40%,96%,0.5); }
+  .hours-val { color:var(--cream); text-align:right; }
+  .map-img { width:100%; border-radius:2px; opacity:0.85; }
+  .footer-bottom { border-top:1px solid hsla(38,40%,96%,0.1); padding:24px 0; text-align:center; font-size:0.82rem; color:hsla(38,40%,96%,0.5); }
+  .ic { width:1.1em; height:1.1em; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
+
+  @media (max-width:900px) {
+    .footer-grid { grid-template-columns:1fr 1fr; }
+    .footer-brand { grid-column:1/-1; }
+  }
+  @media (max-width:560px) {
+    .footer-grid { grid-template-columns:1fr; gap:36px; }
+  }
+</style>

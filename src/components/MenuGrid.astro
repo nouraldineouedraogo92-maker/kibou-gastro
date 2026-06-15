@@ -1,0 +1,84 @@
+---
+import { site } from '../config/site.config';
+
+const wa = (itemName: string) =>
+  `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(`Bonjour, je voudrais commander : ${itemName} au ${site.brand.name}. Merci !`)}`;
+---
+
+<section id="menu" class="section" style="background:var(--ink)">
+  <div class="container">
+    <div class="menu-header reveal">
+      <span class="eyebrow" style="color:var(--accent)">Notre carte</span>
+      <h2 style="color:var(--cream); font-size:clamp(2rem,4vw,3rem); margin-top:12px;">Les saveurs du Kibou</h2>
+      <p style="color:hsla(38,40%,96%,0.6); margin-top:12px; max-width:520px;">
+        Une sélection de plats du terroir burkinabè, revisités avec soin. Produits frais, épices locales.
+      </p>
+    </div>
+
+    {site.menu.map((cat) => (
+      <div class="menu-cat reveal" style="margin-top:64px;">
+        <div class="cat-label">
+          <span class="eyebrow">{cat.category}</span>
+          <span class="cat-line"></span>
+        </div>
+        <div class="dishes-grid">
+          {cat.items.map((item) => (
+            <div class="dish-card">
+              <div class="dish-img-wrap">
+                <img src={item.img} alt={item.name} loading="lazy" width="400" height="400" />
+                {item.tag && <span class="dish-tag">{item.tag}</span>}
+              </div>
+              <div class="dish-body">
+                <div class="dish-top">
+                  <h3 class="dish-name">{item.name}</h3>
+                  <span class="dish-price">{item.price}</span>
+                </div>
+                <p class="dish-desc">{item.desc}</p>
+                <a href={wa(item.name)} target="_blank" rel="noopener" class="btn-order">
+                  <svg viewBox="0 0 24 24" class="ic"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  Commander
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .menu-header { text-align:center; }
+  .cat-label { display:flex; align-items:center; gap:16px; margin-bottom:28px; }
+  .cat-line { flex:1; height:1px; background:hsla(38,40%,96%,0.12); }
+  .dishes-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:24px; }
+  .dish-card { background:hsla(38,40%,96%,0.05); border:1px solid hsla(38,40%,96%,0.08); border-radius:4px; overflow:hidden; transition:transform 0.3s, box-shadow 0.3s; }
+  .dish-card:hover { transform:translateY(-4px); box-shadow:0 16px 40px -12px hsla(22,40%,8%,0.5); }
+  .dish-img-wrap { position:relative; overflow:hidden; }
+  .dish-img-wrap img { width:100%; aspect-ratio:4/3; object-fit:cover; transition:transform 0.7s; display:block; }
+  .dish-card:hover .dish-img-wrap img { transform:scale(1.06); }
+  .dish-tag { position:absolute; top:12px; right:12px; background:var(--accent); color:var(--ink); font-size:0.65rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; padding:4px 10px; border-radius:2px; }
+  .dish-body { padding:20px; display:flex; flex-direction:column; gap:10px; }
+  .dish-top { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+  .dish-name { font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-weight:500; color:var(--cream); line-height:1.2; }
+  .dish-price { font-size:0.8rem; letter-spacing:0.1em; color:var(--accent); white-space:nowrap; flex-shrink:0; }
+  .dish-desc { font-size:0.85rem; color:hsla(38,40%,96%,0.55); line-height:1.6; }
+  .btn-order {
+    display:inline-flex; align-items:center; gap:8px; margin-top:4px;
+    border:1px solid var(--accent); color:var(--accent);
+    padding:10px 18px; border-radius:2px;
+    font-size:0.75rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase;
+    transition:all 0.3s; align-self:flex-start;
+  }
+  .btn-order:hover { background:var(--accent); color:var(--ink); }
+  .ic { width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
+
+  @media (max-width:640px) {
+    .dishes-grid { grid-template-columns:1fr 1fr; gap:14px; }
+    .dish-body { padding:14px; }
+    .dish-name { font-size:1.1rem; }
+  }
+  @media (max-width:380px) {
+    .dishes-grid { grid-template-columns:1fr; }
+  }
+</style>
